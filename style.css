@@ -1,0 +1,401 @@
+/*Body and Global Styling */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fafafa;
+}
+
+/* Header - Blue Box Styling */
+header {
+  background: linear-gradient(135deg, #0368b5 0%, #003d7a 100%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  text-align: center;
+  padding: 40px 0;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 95, 168, 0.2); 
+}
+
+/* Logo - Resize and Center */
+header img {
+  max-width: 140px;
+  height: auto;
+  margin: 0;
+  padding-bottom: 6px;
+}
+
+/* Main Heading */
+header h1 {
+  font-size: 36px;
+  margin: 20px 0 15px 0;
+  font-weight: 700; /* Bold for better visibility */
+  letter-spacing: 0.8px; 
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Subheading */
+header p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 15px auto 0 auto;
+  font-weight: 400; /* Lighter weight for contrast */
+  max-width: 510px;
+  padding-top: 4px;
+  padding-bottom: 10px;
+}
+
+/* Timeline Section Styling */
+section {
+  display: flex;
+  flex-wrap: nowrap; /* Keep cards in a single horizontal row */
+  overflow-x: auto; /* Enable horizontal scrolling */
+  gap: 20px;
+  padding: 50px 20px;
+  background: linear-gradient(180deg, #fafafa 0%, #f0f0f0 100%); /* Subtle gradient background */
+  scroll-snap-type: x mandatory; /* Enable scroll snap on horizontal axis */
+  scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+/* Timeline Card Styling */
+section div {
+  background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+  border: 1px solid #005fa8d9; /* Match darker blue */
+  border-radius: 8px;
+  padding: 11px;
+  width: 200px;
+  height: 150px; /* Make cards square */
+  display: flex; /* Use flexbox for better content arrangement */
+  flex-direction: column; /* Stack content vertically */
+  justify-content: flex-start;
+  box-shadow: 0 4px 12px rgba(0, 95, 168, 0.15), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease-in-out; /* Faster, smoother animation for hover */
+  cursor: pointer;
+  flex-shrink: 0; /* Prevent cards from shrinking */
+  background-position: bottom; /* Position image at the bottom of the card */
+  background-size: contain; /* Ensure the entire image is visible */
+  background-repeat: no-repeat; /* Don't repeat the image */
+  position: relative; /* For positioning the overlay */
+  overflow: hidden; /* Hide overflow from rounded corners */
+  scroll-snap-align: center; /* Snap to center of viewport */
+  scroll-snap-stop: always; /* Stop at each card */
+}
+
+/* Styles for card images */
+section img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+section img:hover {
+  transform: scale(1.05);
+}
+
+/* Semi-transparent overlay for readability */
+section div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.2); /* Light overlay shows image clearly */
+  z-index: 1; /* Behind the text */
+  transition: background 0.2s ease-in-out; /* Faster transition on hover */
+}
+
+/* Blue gradient overlay on hover */
+section div:hover::before {
+  background: linear-gradient(135deg, rgba(0, 95, 168, 0.85) 0%, rgba(0, 61, 122, 0.85) 100%); /* Same gradient as header with reduced opacity */
+}
+
+/* Position text content above overlay */
+section div h2,
+section div h3,
+section div p {
+  position: relative;
+  z-index: 2; /* Above the overlay */
+  transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out; /* Faster, smoother transitions */
+}
+
+/* Hide description by default */
+section div p {
+  opacity: 0;
+  margin: 0;
+  position: absolute; /* Position absolutely within the card */
+  top: 20px; /* Position at top with padding */
+  left: 20px;
+  right: 20px;
+}
+
+/* Show paragraph with white text on hover */
+section div:hover p {
+  opacity: 1;
+  color: white; /* White text for contrast against blue overlay */
+}
+
+/* Hide h2 and h3 on hover */
+section div:hover h2,
+section div:hover h3 {
+  opacity: 0;
+}
+
+/* Interactive Hover Effect */
+section div:hover {
+  transform: translateY(-10px); /* Move card up on hover */
+  box-shadow: 0 16px 32px rgba(0, 95, 168, 0.25), 0 4px 8px rgba(255, 107, 53, 0.15); /* Enhanced shadow with accent */
+  border-color: rgb(0, 0, 0);
+}
+
+/* Card Year (h2) Styling */
+section h2 {
+  background: linear-gradient(135deg, #005fa8 0%, #565656 100%); /* Gradient: Intel blue to copper */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 19px;
+  margin: 0 0 0px 0;
+  font-weight: 700; 
+  letter-spacing: 0.5px;
+}
+
+/* Card Title (h3) Styling */
+section h3 {
+  color: #000000;
+  font-size: 14px;
+  margin: 6px 0;
+  padding-bottom: 6px;
+  font-weight: 700; /* Bold for emphasis */
+  letter-spacing: 0.2px;
+}
+
+/* Card Description (p) Styling */
+section p {
+  color: #333; /* Darker text for better contrast */
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 9px 0 0 0;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* Bottom Message Styling */
+body > p {
+  text-align: center;
+  color: #1c1c1c;
+  font-size: 14px;
+  padding: 20px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet Styles (768px and above) */
+@media (max-width: 1024px) {
+  /* Header adjustments */
+  header h1 {
+    font-size: 32px;
+    margin: 15px 0 12px 0;
+  }
+
+  header p {
+    font-size: 12px;
+    max-width: 450px;
+  }
+
+  header img{
+    max-width: 140px;
+  }
+
+  /* Timeline cards - reduce size slightly */
+  section div {
+    width: 180px;
+    height: 160px;
+    padding: 12px;
+  }
+
+  section h2 {
+    font-size: 22px;
+    margin: 0 0 6px 0;
+  }
+
+  section h3 {
+    font-size: 14px;
+    margin: 4px 0;
+    padding-bottom: 8px;
+  }
+
+  section p {
+    font-size: 11px;
+  }
+}
+
+/* Mobile Styles (480px and below) */
+@media (max-width: 768px) {
+  /* Header adjustments for mobile */
+  header {
+    padding: 40px 15px;
+  }
+
+  header img {
+    max-width: 70px;
+    margin-bottom: 3px;
+  }
+
+  header h1 {
+    font-size: 26px;
+    margin: 12px 0 10px 0;
+  }
+
+  header p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 10px auto 0 auto;
+    max-width: 100%;
+  }
+
+  /* Timeline section - switch to vertical scrolling on mobile */
+  section {
+    flex-wrap: wrap; /* Allow cards to wrap */
+    padding: 30px 15px;
+    justify-content: center; /* Center cards */
+    gap: 15px;
+  }
+
+  /* Make cards smaller on mobile */
+  section div {
+    width: 160px;
+    height: 140px;
+    padding: 10px;
+    flex-shrink: 1; /* Allow cards to shrink */
+  }
+
+  section div .style {
+    height: 50px;
+  }
+
+  /* Adjust card text for mobile */
+  section h2 {
+    font-size: 20px;
+    margin: 0 0 4px 0;
+  }
+
+  section h3 {
+    font-size: 13px;
+    margin: 3px 0;
+    padding-bottom: 6px;
+  }
+
+  section p {
+    font-size: 9px;
+    margin: 6px 0 0 0;
+  }
+
+  /* Hide paragraph positioning for better mobile view */
+  section div p {
+    top: 15px;
+    left: 15px;
+    right: 15px;
+  }
+
+  /* Bottom message styling */
+  body > p {
+    font-size: 12px;
+    padding: 15px 10px;
+  }
+}
+
+/* Small Mobile Styles (320px - 479px) */
+@media (max-width: 479px) {
+  header {
+    padding: 30px 10px;
+  }
+
+  header img {
+    max-width: 140px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    margin: 10px 0 8px 0;
+  }
+
+  header p {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 20px 10px;
+    gap: 10px;
+  }
+
+  section div {
+    width: 150px;
+    height: 130px;
+    padding: 8px;
+  }
+
+  section h2 {
+    font-size: 18px;
+    margin: 0 0 3px 0;
+  }
+
+  section h3 {
+    font-size: 12px;
+  }
+
+  section p {
+    font-size: 8px;
+  }
+
+  section div .style {
+    height: 45px;
+  }
+
+  body > p {
+    font-size: 11px;
+    padding: 12px 8px;
+  }
+}
+
+/* Large Desktop Styles (1400px and above) */
+@media (min-width: 1400px) {
+  /* Optimize large screens */
+  section {
+    padding: 60px 40px;
+    gap: 25px;
+  }
+
+  header img {
+    max-width: 140px;
+  }
+
+  section div {
+    width: 220px;
+    height: 220px;
+    padding: 18px;
+  }
+
+  section h2 {
+    font-size: 28px;
+    margin: 0 0 10px 0;
+  }
+
+  section h3 {
+    font-size: 17px;
+    margin: 8px 0;
+    padding-bottom: 12px;
+  }
+
+  section p {
+    font-size: 13px;
+    margin: 12px 0 0 0;
+  }
+}
