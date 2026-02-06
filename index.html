@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+  <!-- Bootstrap CSS for responsive grid system -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons for visual enhancement -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -28,7 +32,7 @@
   </header>
 
   <!-- Timeline Cards Section -->
-  <section>
+  <section id="timeline-section">
 
     <!-- Card 1: 1968 -->
     <div>
@@ -140,54 +144,149 @@
   </section>
   
   <!-- 3-Column Content Section -->
-  <section>
-    <div>
-      
-      <!-- Column 1 -->
-      <div>
-        <h2>RISE Strategy</h2>
-        <p>
-          Under its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy, 
-          Intel sets ambitious 2030 goals, including driving industry-wide 
-          progress on climate action, water stewardship, and waste reduction.
-        </p>
-        <!-- Learn More Button -->
-        <a href="#">Learn More</a>
-      </div>
+  <section id="column-section">
+    <div class="container">
+      <!-- Bootstrap grid: 3 columns on medium screens, stacked on small screens -->
+      <div class="row g-4">
+        <!-- Column 1 -->
+        <div class="col-12 col-md-4">
+          <h2>
+            <!-- Icon adds a visual cue for the heading -->
+            <i class="bi bi-globe2"></i>
+            RISE Strategy
+          </h2>
+          <p>
+            Under its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy,
+            Intel sets ambitious 2030 goals, including driving industry-wide
+            progress on climate action, water stewardship, and waste reduction.
+          </p>
+          <!-- Learn More Link -->
+          <a class="learn-more" href="#">Learn More</a>
+        </div>
 
-      <!-- Column 2 -->
-      <div>
-        <h2>Commitment</h2>
-        <p>
-          In 2022, Intel pledged to achieve net-zero greenhouse gas emissions 
-          (Scope 1 and 2) by 2040. This commitment builds on decades of 
-          environmental initiatives and partnerships across the semiconductor 
-          industry.
-        </p>
-        <!-- Learn More Button -->
-        <a href="#">Learn More</a>
-      </div>
+        <!-- Column 2 -->
+        <div class="col-12 col-md-4">
+          <h2>
+            <!-- Icon adds a visual cue for the heading -->
+            <i class="bi bi-shield-check"></i>
+            Commitment
+          </h2>
+          <p>
+            In 2022, Intel pledged to achieve net-zero greenhouse gas emissions
+            (Scope 1 and 2) by 2040. This commitment builds on decades of
+            environmental initiatives and partnerships across the semiconductor
+            industry.
+          </p>
+          <!-- Learn More Link -->
+          <a class="learn-more" href="#">Learn More</a>
+        </div>
 
-      <!-- Column 3 -->
-      <div>
-        <h2>Water &amp; Waste</h2>
-        <p>
-          Intel conserves billions of gallons of water annually and 
-          collaborates with local communities to restore watersheds.
-          Intel also upcycles and recycles materials to reduce waste and 
-          advance a circular economy.
-        </p>
-        <!-- Learn More Button -->
-        <a href="#">Learn More</a>
+        <!-- Column 3 -->
+        <div class="col-12 col-md-4">
+          <h2>
+            <!-- Icon adds a visual cue for the heading -->
+            <i class="bi bi-droplet-half"></i>
+            Water &amp; Waste
+          </h2>
+          <p>
+            Intel conserves billions of gallons of water annually and
+            collaborates with local communities to restore watersheds.
+            Intel also upcycles and recycles materials to reduce waste and
+            advance a circular economy.
+          </p>
+          <!-- Learn More Link -->
+          <a class="learn-more" href="#">Learn More</a>
+        </div>
       </div>
-
     </div>
   </section>
 
   <!-- Subscription Form -->
-  <section>
-    <h2>Subscribe to our Newsletter</h2>
-    <!-- Add form here -->
+  <section id="subscription-form">
+    <div class="container">
+      <h2>Subscribe to our Newsletter</h2>
+      <!-- Bootstrap form layout: inputs stack on small screens -->
+      <form>
+        <div class="row g-3">
+          <!-- Name field -->
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="subscriber-name">Full Name</label>
+            <input class="form-control" id="subscriber-name" type="text" placeholder="Enter your full name" />
+          </div>
+
+          <!-- Email field -->
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="subscriber-email">Email Address</label>
+            <input class="form-control" id="subscriber-email" type="email" placeholder="Enter your email" />
+          </div>
+
+          <!-- Interest dropdown -->
+          <div class="col-12">
+            <label class="form-label" for="subscriber-topic">Favorite Topic</label>
+            <select class="form-select" id="subscriber-topic">
+              <option value="">Choose one</option>
+              <option value="climate">Climate Action</option>
+              <option value="water">Water Stewardship</option>
+              <option value="waste">Waste Reduction</option>
+            </select>
+          </div>
+
+          <!-- Submit button -->
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </div>
+        </div>
+      </form>
+    </div>
   </section>
+
+  <footer>
+    <p>&copy; 2026 Intel Corporation. All rights reserved.</p>
+  </footer>
+
+  <!-- RTL Language Detection for Browser Translation Script -->
+  <script>
+    // RTL language codes
+    const rtlLanguages = ['ar', 'he', 'fa', 'ur', 'yi', 'ji', 'iw', 'ps', 'sd'];
+
+    // Function to detect if current page language is RTL
+    function detectPageLanguage() {
+      // Check HTML lang attribute
+      const htmlLang = document.documentElement.getAttribute('lang');
+      if (htmlLang) {
+        const langCode = htmlLang.split('-')[0].toLowerCase();
+        return rtlLanguages.includes(langCode);
+      }
+      return false;
+    }
+
+    // Function to apply text direction based on language
+    function applyTextDirection() {
+      const isRTL = detectPageLanguage();
+      document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+    }
+
+    // Apply direction on initial page load
+    window.addEventListener('load', function() {
+      applyTextDirection();
+    });
+
+    // Watch for changes to the HTML element (language attribute changes)
+    const htmlElement = document.documentElement;
+    const observer = new MutationObserver(function() {
+      applyTextDirection();
+    });
+
+    // Observe changes to lang attribute and class
+    observer.observe(htmlElement, {
+      attributes: true,
+      attributeFilter: ['lang', 'class']
+    });
+
+    // Also periodically check in case the translator updates the page after initial load
+    setInterval(function() {
+      applyTextDirection();
+    }, 500);
+  </script>
 </body>
 </html>

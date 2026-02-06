@@ -3,7 +3,195 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
   margin: 0;
   padding: 0;
-  background-color: #fafafa;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+  /* Support for automatic RTL text direction */
+  direction: inherit;
+}
+
+/* RTL Support: Automatically flip layout for Arabic, Persian, etc. */
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="ltr"] {
+  direction: ltr;
+}
+
+/* Three-Column Bootstrap Grid Section */
+#column-section {
+  background-color: #ffffff; /* White background for this section */
+  padding: 50px 20px;
+}
+
+/* Column headings */
+#column-section h2 {
+  color: #0368b5; /* Intel blue */
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between icon and text */
+}
+
+/* Icons in headings */
+#column-section h2 i {
+  font-size: 22px;
+  color: #003d7a;
+}
+
+/* Column paragraphs */
+#column-section p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Learn More link styling */
+#column-section .learn-more {
+  display: inline-block;
+  color: #0368b5;
+  border: 2px solid #0368b5;
+  background-color: transparent;
+  padding: 10px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#column-section .learn-more:hover {
+  background-color: #0368b5;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(3, 104, 181, 0.3);
+}
+
+/* Subscription Form Section */
+#subscription-form {
+  background-color: #ffffff;
+  padding: 50px 20px;
+}
+
+/* Subscription heading */
+#subscription-form h2 {
+  color: #0368b5;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Subscription form controls */
+#subscription-form .form-label {
+  font-weight: 600;
+  color: #333;
+}
+
+#subscription-form .form-control,
+#subscription-form .form-select {
+  border: 1px solid #cfd6dd;
+  border-radius: 6px;
+}
+
+/* Subscription button */
+#subscription-form .btn {
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+#subscription-form .btn:hover {
+  background-color: #003d7a;
+  border-color: #003d7a;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(3, 104, 181, 0.3);
+}
+
+/* Responsive adjustments for three-column section on smaller screens */
+@media (max-width: 768px) {
+  #column-section {
+    padding: 40px 15px;
+  }
+  
+  #column-section h2 {
+    font-size: 18px;
+  }
+  
+  #column-section p {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  #subscription-form {
+    padding: 40px 15px;
+  }
+
+  #subscription-form h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  #column-section {
+    padding: 30px 15px;
+  }
+  
+  #column-section h2 {
+    font-size: 16px;
+  }
+  
+  #column-section p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  #subscription-form {
+    padding: 30px 15px;
+  }
+
+  #subscription-form h2 {
+    font-size: 18px;
+  }
+}
+
+/* Custom styled "Learn More" buttons - Deprecated, using simple links now */
+/* Kept for backward compatibility */
+.btn-custom {
+  background-color: #0368b5; /* Intel blue */
+  border-color: #0368b5;
+  color: white;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 4px;
+  text-decoration: none; /* Remove underline */
+  display: inline-flex; /* Allows icon alignment */
+  align-items: center;
+  transition: all 0.3s ease; /* Smooth animation */
+}
+
+/* Hover effect for buttons */
+.btn-custom:hover {
+  background-color: #003d7a; /* Darker blue on hover */
+  border-color: #003d7a;
+  color: white;
+  transform: translateY(-2px); /* Lift effect */
+  box-shadow: 0 4px 12px rgba(3, 104, 181, 0.3); /* Shadow on hover */
+}
+
+/* Icon in button */
+.btn-custom i {
+  transition: transform 0.3s ease;
+}
+
+/* Arrow moves on hover */
+.btn-custom:hover i {
+  transform: translateX(5px); /* Arrow slides right on hover */
+}
+
+/* RTL: Arrow slides left in RTL mode */
+html[dir="rtl"] .btn-custom:hover i {
+  transform: translateX(-5px); /* Arrow slides left for RTL */
 }
 
 /* Header - Blue Box Styling */
@@ -21,7 +209,7 @@ header {
 
 /* Logo - Resize and Center */
 header img {
-  max-width: 155px;
+  max-width: 150px;
   height: auto;
   margin: 0;
   padding-bottom: 6px;
@@ -50,7 +238,7 @@ header p {
 }
 
 /* Timeline Section Styling */
-section {
+#timeline-section {
   display: flex;
   flex-wrap: nowrap; /* Keep cards in a single horizontal row */
   overflow-x: auto; /* Enable horizontal scrolling */
@@ -62,13 +250,13 @@ section {
 }
 
 /* Timeline Card Styling */
-section div {
+#timeline-section div {
   background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
   border: 1px solid #005fa8d9; /* Match darker blue */
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 11px;
   width: 200px;
-  height: 150px; /* Make cards square */
+  height: 180px; /* Make cards square */
   display: flex; /* Use flexbox for better content arrangement */
   flex-direction: column; /* Stack content vertically */
   justify-content: flex-start;
@@ -86,7 +274,7 @@ section div {
 }
 
 /* Styles for card images */
-section img {
+#timeline-section img {
   width: 100%;
   height: 90px;
   object-fit: cover;
@@ -95,12 +283,12 @@ section img {
   transition: transform 0.3s ease;
 }
 
-section img:hover {
+#timeline-section img:hover {
   transform: scale(1.05);
 }
 
 /* Semi-transparent overlay for readability */
-section div::before {
+#timeline-section div::before {
   content: '';
   position: absolute;
   top: 0;
@@ -113,21 +301,21 @@ section div::before {
 }
 
 /* Blue gradient overlay on hover */
-section div:hover::before {
+#timeline-section div:hover::before {
   background: linear-gradient(135deg, rgba(0, 95, 168, 0.85) 0%, rgba(0, 61, 122, 0.85) 100%); /* Same gradient as header with reduced opacity */
 }
 
 /* Position text content above overlay */
-section div h2,
-section div h3,
-section div p {
+#timeline-section div h2,
+#timeline-section div h3,
+#timeline-section div p {
   position: relative;
   z-index: 2; /* Above the overlay */
   transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out; /* Faster, smoother transitions */
 }
 
 /* Hide description by default */
-section div p {
+#timeline-section div p {
   opacity: 0;
   margin: 0;
   position: absolute; /* Position absolutely within the card */
@@ -137,40 +325,40 @@ section div p {
 }
 
 /* Show paragraph with white text on hover */
-section div:hover p {
+#timeline-section div:hover p {
   opacity: 1;
   color: white; /* White text for contrast against blue overlay */
 }
 
 /* Hide h2 and h3 on hover */
-section div:hover h2,
-section div:hover h3 {
+#timeline-section div:hover h2,
+#timeline-section div:hover h3 {
   opacity: 0;
 }
 
 /* Interactive Hover Effect */
-section div:hover {
+#timeline-section div:hover {
   transform: translateY(-10px); /* Move card up on hover */
   box-shadow: 0 16px 32px rgba(0, 95, 168, 0.25), 0 4px 8px rgba(255, 107, 53, 0.15); /* Enhanced shadow with accent */
   border-color: rgb(0, 0, 0);
 }
 
 /* Card Year (h2) Styling */
-section h2 {
+#timeline-section h2 {
   background: linear-gradient(135deg, #005fa8 0%, #565656 100%); /* Gradient: Intel blue to copper */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-size: 19px;
+  font-size: 18px;
   margin: 0 0 0px 0;
   font-weight: 700; 
   letter-spacing: 0.5px;
 }
 
 /* Card Title (h3) Styling */
-section h3 {
+#timeline-section h3 {
   color: #000000;
-  font-size: 14px;
+  font-size: 13px;
   margin: 6px 0;
   padding-bottom: 6px;
   font-weight: 700; /* Bold for emphasis */
@@ -178,9 +366,9 @@ section h3 {
 }
 
 /* Card Description (p) Styling */
-section p {
+#timeline-section p {
   color: #333; /* Darker text for better contrast */
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.6;
   margin: 9px 0 0 0;
   font-weight: 400;
@@ -193,6 +381,20 @@ body > p {
   color: #1c1c1c;
   font-size: 14px;
   padding: 20px;
+}
+
+footer {
+  padding: 13px 10px;
+  background: linear-gradient(135deg, #0368b5 0%, #003d7a 100%);
+  color: #ffffff;
+  font-size: 13px;
+  border-top: 1px solid #dcdcdc;
+}
+
+/* Center the footer paragraph and add spacing */
+footer p {
+  margin: 10px auto;
+  text-align: center;
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
@@ -215,25 +417,30 @@ body > p {
   }
 
   /* Timeline cards - reduce size slightly */
-  section div {
+  #timeline-section div {
     width: 180px;
     height: 160px;
     padding: 12px;
   }
 
-  section h2 {
+  #timeline-section h2 {
     font-size: 22px;
     margin: 0 0 6px 0;
   }
 
-  section h3 {
+  #timeline-section h3 {
     font-size: 14px;
     margin: 4px 0;
     padding-bottom: 8px;
   }
 
-  section p {
+  #timeline-section p {
     font-size: 11px;
+  }
+
+  /* Adjust image height for tablet */
+  #timeline-section img {
+    height: 70px;
   }
 }
 
@@ -255,14 +462,14 @@ body > p {
   }
 
   header p {
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1.6;
     margin: 10px auto 0 auto;
     max-width: 100%;
   }
 
   /* Timeline section - switch to vertical scrolling on mobile */
-  section {
+  #timeline-section {
     flex-wrap: wrap; /* Allow cards to wrap */
     padding: 30px 15px;
     justify-content: center; /* Center cards */
@@ -270,39 +477,44 @@ body > p {
   }
 
   /* Make cards smaller on mobile */
-  section div {
-    width: 160px;
+  #timeline-section div {
+    width: 140px;
     height: 140px;
     padding: 10px;
     flex-shrink: 1; /* Allow cards to shrink */
   }
 
-  section div .style {
+  #timeline-section div .style {
     height: 50px;
   }
 
   /* Adjust card text for mobile */
-  section h2 {
-    font-size: 20px;
+  #timeline-section h2 {
+    font-size: 16px;
     margin: 0 0 4px 0;
   }
 
-  section h3 {
-    font-size: 13px;
+  #timeline-section h3 {
+    font-size: 9px;
     margin: 3px 0;
     padding-bottom: 6px;
   }
 
-  section p {
-    font-size: 9px;
+  #timeline-section p {
+    font-size: 7px;
     margin: 6px 0 0 0;
   }
 
   /* Hide paragraph positioning for better mobile view */
-  section div p {
+  #timeline-section div p {
     top: 15px;
     left: 15px;
     right: 15px;
+  }
+
+  /* Adjust image height for mobile */
+  #timeline-section img {
+    height: 55px;
   }
 
   /* Bottom message styling */
@@ -331,32 +543,37 @@ body > p {
     font-size: 10px;
   }
 
-  section {
+  #timeline-section {
     padding: 20px 10px;
     gap: 10px;
   }
 
-  section div {
+  #timeline-section div {
     width: 150px;
     height: 130px;
     padding: 8px;
   }
 
-  section h2 {
-    font-size: 18px;
+  #timeline-section h2 {
+    font-size: 16px;
     margin: 0 0 3px 0;
   }
 
-  section h3 {
-    font-size: 12px;
+  #timeline-section h3 {
+    font-size: 10px;
   }
 
-  section p {
-    font-size: 8px;
+  #timeline-section p {
+    font-size: 6px;
   }
 
-  section div .style {
+  #timeline-section div .style {
     height: 45px;
+  }
+
+  /* Adjust image height for small mobile */
+  #timeline-section img {
+    height: 50px;
   }
 
   body > p {
@@ -368,7 +585,7 @@ body > p {
 /* Large Desktop Styles (1400px and above) */
 @media (min-width: 1400px) {
   /* Optimize large screens */
-  section {
+  #timeline-section {
     padding: 60px 40px;
     gap: 25px;
   }
@@ -377,25 +594,30 @@ body > p {
     max-width: 140px;
   }
 
-  section div {
+  #timeline-section div {
     width: 220px;
     height: 220px;
     padding: 18px;
   }
 
-  section h2 {
-    font-size: 28px;
+  #timeline-section h2 {
+    font-size: 24px;
     margin: 0 0 10px 0;
   }
 
-  section h3 {
-    font-size: 17px;
+  #timeline-section h3 {
+    font-size: 15px;
     margin: 8px 0;
     padding-bottom: 12px;
   }
 
-  section p {
-    font-size: 13px;
+  #timeline-section p {
+    font-size: 11px;
     margin: 12px 0 0 0;
+  }
+
+  /* Adjust image height for large desktop */
+  #timeline-section img {
+    height: 100px;
   }
 }
